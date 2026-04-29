@@ -187,11 +187,11 @@
           Metric & Value \\
           \midrule
           Documents & 20 \\
-          Rule-based triples (normalized) & 19 \\
-          spaCy NER triples (normalized) & 19 \\
-          Combined triples & 38 \\
-          Graph nodes & 39 \\
-          Graph edges & 20 \\
+          Rule-based triples (normalized) & 18 \\
+          spaCy NER triples (normalized) & 18 \\
+          Combined triples & 36 \\
+          Graph nodes & 37 \\
+          Graph edges & 36 \\
           \bottomrule
         \end{tabular}
         \end{center}
@@ -206,7 +206,7 @@
               width=\linewidth,
               height=12cm,
               ymin=0,
-              ymax=22,
+              ymax=20,
               enlarge x limits=0.25,
               symbolic x coords={Rule-based,spaCy NER},
               xtick=data,
@@ -222,7 +222,7 @@
               ymajorgrids=true,
               grid style={gray!20},
             ]
-              \addplot[fill=HeaderBG!75] coordinates {(Rule-based,19) (spaCy NER,19)};
+              \addplot[fill=HeaderBG!75] coordinates {(Rule-based,18) (spaCy NER,18)};
             \end{axis}
           \end{tikzpicture}
         \end{center}
