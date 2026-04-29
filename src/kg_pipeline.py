@@ -172,6 +172,13 @@ _STOP_ENTITY = {
     "her",
     "them",
     "humanity",
+    # Relative pronouns / common extraction artifacts
+    "who",
+    "which",
+    "that",
+    "this",
+    "these",
+    "those",
 }
 
 
@@ -224,13 +231,23 @@ def build_graph(triples_df: pd.DataFrame) -> nx.MultiDiGraph:
     if triples_df.empty:
         return g
 
-    for _, row in triples_df.iterrows():
+    for i, (_, row) in enumerate(triples_df.iterrows()):
         s = row["subject"]
         o = row["object"]
         r = row["relation"]
         g.add_node(s, label=s)
         g.add_node(o, label=o)
-        g.add_edge(s, o, key=r, relation=r, strategy=row.get("strategy", "unknown"), doc_id=row.get("doc_id", ""))
+        # IMPORTANT: do not key by relation only; it collapses edges across strategies.
+        # Use a unique key so each extracted triple is preserved in the MultiDiGraph.
+        key = f"{row.get('strategy','unknown')}|{row.get('doc_id','')}|{r}|{i}"
+        g.add_edge(
+            s,
+            o,
+            key=key,
+            relation=r,
+            strategy=row.get("strategy", "unknown"),
+            doc_id=row.get("doc_id", ""),
+        )
     return g
 
 

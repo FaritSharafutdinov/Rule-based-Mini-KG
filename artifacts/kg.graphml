@@ -11,12 +11,6 @@
     <node id="Dom Cobb">
       <data key="d0">Dom Cobb</data>
     </node>
-    <node id="who">
-      <data key="d0">who</data>
-    </node>
-    <node id="secrets">
-      <data key="d0">secrets</data>
-    </node>
     <node id="Matrix">
       <data key="d0">Matrix</data>
     </node>
@@ -122,102 +116,182 @@
     <node id="One Ring to Mordor">
       <data key="d0">One Ring to Mordor</data>
     </node>
-    <edge source="Inception" target="Dom Cobb" id="follow">
+    <edge source="Inception" target="Dom Cobb" id="rule_based|doc_001|follow|0">
+      <data key="d1">follow</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_001</data>
+    </edge>
+    <edge source="Inception" target="Dom Cobb" id="spacy_ner|doc_001|follow|18">
       <data key="d1">follow</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_001</data>
     </edge>
-    <edge source="who" target="secrets" id="steal">
-      <data key="d1">steal</data>
-      <data key="d2">spacy_ner</data>
-      <data key="d3">doc_001</data>
+    <edge source="Matrix" target="Morpheus" id="rule_based|doc_002|show|1">
+      <data key="d1">show</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_002</data>
     </edge>
-    <edge source="Matrix" target="Morpheus" id="show">
+    <edge source="Matrix" target="Morpheus" id="spacy_ner|doc_002|show|19">
       <data key="d1">show</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_002</data>
     </edge>
-    <edge source="Cooper" target="NASA mission led by Professor Brand to find a new home for humanity" id="join">
+    <edge source="Cooper" target="NASA mission led by Professor Brand to find a new home for humanity" id="rule_based|doc_003|join|2">
+      <data key="d1">join</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_003</data>
+    </edge>
+    <edge source="Cooper" target="NASA mission led by Professor Brand to find a new home for humanity" id="spacy_ner|doc_003|join|20">
       <data key="d1">join</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_003</data>
     </edge>
-    <edge source="Harry Potter" target="Hogwarts School of Witchcraft and Wizardry" id="attend">
+    <edge source="Harry Potter" target="Hogwarts School of Witchcraft and Wizardry" id="rule_based|doc_004|attend|3">
+      <data key="d1">attend</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_004</data>
+    </edge>
+    <edge source="Harry Potter" target="Hogwarts School of Witchcraft and Wizardry" id="spacy_ner|doc_004|attend|21">
       <data key="d1">attend</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_004</data>
     </edge>
-    <edge source="Frodo Baggins" target="One Ring" id="carry">
+    <edge source="Frodo Baggins" target="One Ring" id="rule_based|doc_005|carry|4">
       <data key="d1">carry</data>
       <data key="d2">rule_based</data>
       <data key="d3">doc_005</data>
     </edge>
-    <edge source="Frodo Baggins" target="One Ring to Mordor" id="carry">
+    <edge source="Frodo Baggins" target="One Ring to Mordor" id="spacy_ner|doc_005|carry|22">
       <data key="d1">carry</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_005</data>
     </edge>
-    <edge source="Gandalf" target="Sauron's forces" id="fight">
+    <edge source="Gandalf" target="Sauron's forces" id="rule_based|doc_005|fight|5">
+      <data key="d1">fight</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_005</data>
+    </edge>
+    <edge source="Gandalf" target="Sauron's forces" id="spacy_ner|doc_005|fight|23">
       <data key="d1">fight</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_005</data>
     </edge>
-    <edge source="Vito Corleone" target="Corleone family" id="lead">
+    <edge source="Vito Corleone" target="Corleone family" id="rule_based|doc_006|lead|6">
+      <data key="d1">lead</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_006</data>
+    </edge>
+    <edge source="Vito Corleone" target="Corleone family" id="spacy_ner|doc_006|lead|24">
       <data key="d1">lead</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_006</data>
     </edge>
-    <edge source="Michael Corleone" target="involved in organized crime" id="become">
+    <edge source="Michael Corleone" target="involved in organized crime" id="rule_based|doc_006|become|7">
+      <data key="d1">become</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_006</data>
+    </edge>
+    <edge source="Michael Corleone" target="involved in organized crime" id="spacy_ner|doc_006|become|25">
       <data key="d1">become</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_006</data>
     </edge>
-    <edge source="Nick Fury" target="Iron Man" id="recruit">
+    <edge source="Nick Fury" target="Iron Man" id="rule_based|doc_007|recruit|8">
+      <data key="d1">recruit</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_007</data>
+    </edge>
+    <edge source="Nick Fury" target="Iron Man" id="spacy_ner|doc_007|recruit|26">
       <data key="d1">recruit</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_007</data>
     </edge>
-    <edge source="Mark Zuckerberg" target="Facebook" id="create">
+    <edge source="Mark Zuckerberg" target="Facebook" id="rule_based|doc_009|create|9">
+      <data key="d1">create</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_009</data>
+    </edge>
+    <edge source="Mark Zuckerberg" target="Facebook" id="spacy_ner|doc_009|create|27">
       <data key="d1">create</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_009</data>
     </edge>
-    <edge source="Saruman" target="White Council" id="betray">
+    <edge source="Saruman" target="White Council" id="rule_based|doc_010|betray|10">
+      <data key="d1">betray</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_010</data>
+    </edge>
+    <edge source="Saruman" target="White Council" id="spacy_ner|doc_010|betray|28">
       <data key="d1">betray</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_010</data>
     </edge>
-    <edge source="John Hammond" target="park with cloned dinosaurs" id="build">
+    <edge source="John Hammond" target="park with cloned dinosaurs" id="rule_based|doc_012|build|11">
+      <data key="d1">build</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_012</data>
+    </edge>
+    <edge source="John Hammond" target="park with cloned dinosaurs" id="spacy_ner|doc_012|build|29">
       <data key="d1">build</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_012</data>
     </edge>
-    <edge source="Katniss Everdeen volunteers" target="District 12" id="represent">
+    <edge source="Katniss Everdeen volunteers" target="District 12" id="rule_based|doc_013|represent|12">
+      <data key="d1">represent</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_013</data>
+    </edge>
+    <edge source="Katniss Everdeen volunteers" target="District 12" id="spacy_ner|doc_013|represent|30">
       <data key="d1">represent</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_013</data>
     </edge>
-    <edge source="Batman" target="Joker" id="face">
+    <edge source="Batman" target="Joker" id="rule_based|doc_014|face|13">
+      <data key="d1">face</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_014</data>
+    </edge>
+    <edge source="Batman" target="Joker" id="spacy_ner|doc_014|face|31">
       <data key="d1">face</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_014</data>
     </edge>
-    <edge source="Harvey Dent" target="target of chaos" id="become">
+    <edge source="Harvey Dent" target="target of chaos" id="rule_based|doc_014|become|14">
+      <data key="d1">become</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_014</data>
+    </edge>
+    <edge source="Harvey Dent" target="target of chaos" id="spacy_ner|doc_014|become|32">
       <data key="d1">become</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_014</data>
     </edge>
-    <edge source="Kim family" target="wealthy Park family" id="infiltrate">
+    <edge source="Kim family" target="wealthy Park family" id="rule_based|doc_017|infiltrate|15">
+      <data key="d1">infiltrate</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_017</data>
+    </edge>
+    <edge source="Kim family" target="wealthy Park family" id="spacy_ner|doc_017|infiltrate|33">
       <data key="d1">infiltrate</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_017</data>
     </edge>
-    <edge source="Maximus" target="revenge against Emperor Commodus" id="seek">
+    <edge source="Maximus" target="revenge against Emperor Commodus" id="rule_based|doc_018|seek|16">
+      <data key="d1">seek</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_018</data>
+    </edge>
+    <edge source="Maximus" target="revenge against Emperor Commodus" id="spacy_ner|doc_018|seek|34">
       <data key="d1">seek</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_018</data>
     </edge>
-    <edge source="Stephen Strange" target="sorcery" id="learn">
+    <edge source="Stephen Strange" target="sorcery" id="rule_based|doc_020|learn|17">
+      <data key="d1">learn</data>
+      <data key="d2">rule_based</data>
+      <data key="d3">doc_020</data>
+    </edge>
+    <edge source="Stephen Strange" target="sorcery" id="spacy_ner|doc_020|learn|35">
       <data key="d1">learn</data>
       <data key="d2">spacy_ner</data>
       <data key="d3">doc_020</data>

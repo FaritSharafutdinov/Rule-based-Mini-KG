@@ -1,12 +1,13 @@
 ## Pipeline run summary
 
 - Documents: 20
-- Rule-based triples: 19
-- spaCy NER triples: 19
-- Combined triples: 38
-- Graph nodes: 39
-- Graph edges: 20
+- Rule-based triples: 18
+- spaCy NER triples: 18
+- Combined triples: 36
+- Graph nodes: 37
+- Graph edges: 36
 
 ### Manual audit
-- `audit_samples.csv` was generated with empty `is_correct` / `notes` columns.
-- Fill labels (YES/NO) and compute precision in `notebooks/05_quality_audit.ipynb`.
+- Labeled samples: 36
+- Precision (if labeled): 0.9444444444444444
+- Edit `artifacts/audit_samples.csv` (YES/NO) and re-run to recompute precision.

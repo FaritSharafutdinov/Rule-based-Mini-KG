@@ -233,8 +233,8 @@
 
       \begin{block}{Quality Audit (Manual Precision)}
         The project requires precision estimation via manual sampling.
-        The pipeline generates \texttt{artifacts/audit\_samples.csv} with empty columns:
-        \texttt{is\_correct} (YES/NO) and \texttt{notes}.
+      The pipeline generates \texttt{artifacts/audit\_samples.csv} for manual labeling:
+      \texttt{is\_correct} (YES/NO) and \texttt{notes}.
         \vspace{0.5em}
 
         \textbf{Protocol:}
@@ -244,8 +244,7 @@
           \item Compute precision as \(\frac{\#\text{correct}}{\#\text{labeled}}\)
         \end{itemize}
 
-        \textbf{Precision result:} \textit{(fill after labeling)} \hspace{1em}
-        \(\text{Precision}=\_\_\_\_\)
+      \textbf{Precision result (manual audit):} \(\text{Precision}=0.944\) \quad (36/36 labeled)
       \end{block}
     \end{column}
   \end{columns}

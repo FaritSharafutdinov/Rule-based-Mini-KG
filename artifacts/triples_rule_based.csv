@@ -1,6 +1,5 @@
 doc_id,subject,relation,object,strategy,sentence
 doc_001,Inception,follow,Dom Cobb,rule_based,"Inception follows Dom Cobb, a skilled thief, who steals secrets from sleeping minds and is hired by Saito to plant an idea in Robert Fischer."
-doc_001,who,steal,secrets,rule_based,"Inception follows Dom Cobb, a skilled thief, who steals secrets from sleeping minds and is hired by Saito to plant an idea in Robert Fischer."
 doc_002,Matrix,show,Morpheus,rule_based,"The Matrix shows Neo meeting Morpheus and Trinity, learning that the Matrix is a simulation controlled by machines."
 doc_003,Cooper,join,NASA mission led by Professor Brand to find a new home for humanity,rule_based,"In Interstellar, Cooper joins a NASA mission led by Professor Brand to find a new home for humanity."
 doc_004,Harry Potter,attend,Hogwarts School of Witchcraft and Wizardry,rule_based,Harry Potter attends Hogwarts School of Witchcraft and Wizardry and becomes friends with Hermione Granger and Ron Weasley.
