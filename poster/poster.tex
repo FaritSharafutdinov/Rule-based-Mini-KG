@@ -1,0 +1,292 @@
+  % Compile on Overleaf with: pdfLaTeX (recommended)
+  % Poster size/layout: beamerposter A0 portrait, IU/ACL-like dark header + blocks.
+  % All text is in English, as required.
+  \documentclass[final]{beamer}
+
+  \usepackage[orientation=portrait,size=a0,scale=1.02]{beamerposter}
+  \usepackage{graphicx}
+  \usepackage{booktabs}
+  \usepackage{multicol}
+  \usepackage{array}
+  \usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+  \usepackage{tikz}
+  \usetikzlibrary{positioning,calc}
+  \usepackage{pgfplots}
+  \pgfplotsset{compat=1.18}
+
+  % ---------- Colors (ACL-like) ----------
+  \definecolor{HeaderBG}{HTML}{0D2B3A}   % dark blue/teal
+  \definecolor{HeaderFG}{HTML}{FFFFFF}
+  \definecolor{BlockTitleBG}{HTML}{2E5A6A}
+  \definecolor{BlockTitleFG}{HTML}{FFFFFF}
+  \definecolor{BlockBodyBG}{HTML}{F6F8FA}
+  \definecolor{Accent}{HTML}{2BB673}     % green accent
+
+  % ---------- Beamer block styling ----------
+  \setbeamercolor{normal text}{fg=black,bg=white}
+  \setbeamercolor{block title}{fg=BlockTitleFG,bg=BlockTitleBG}
+  \setbeamercolor{block body}{fg=black,bg=BlockBodyBG}
+  \setbeamerfont{block title}{series=\bfseries,size=\Large}
+  \setbeamerfont{block body}{size=\large}
+
+  % Remove navigation symbols
+  \setbeamertemplate{navigation symbols}{}
+
+  % Slightly tighter itemize spacing for posters
+  \setlength{\leftmargini}{1.4em}
+  \setlength{\parskip}{0.25em}
+
+  % ---------- Header ----------
+  \setbeamertemplate{headline}{
+    \begin{beamercolorbox}[wd=\paperwidth,ht=7.5cm,dp=0.5cm,left]{}
+      \begin{tikzpicture}[remember picture,overlay]
+        \fill[HeaderBG] (0,0) rectangle (\paperwidth,7.5cm);
+        % Left "logo" placeholder (replace with includegraphics if desired)
+        \node[anchor=west] at (1.2cm,3.75cm) {\fontsize{56}{56}\selectfont\color{Accent}\bfseries KG};
+        % Title + authors
+      \node[anchor=center] at (0.55\paperwidth,5.0cm) {\fontsize{46}{50}\selectfont\color{HeaderFG}\bfseries From Raw Text to a Domain Knowledge Graph};
+        \node[anchor=center] at (0.55\paperwidth,2.7cm) {\fontsize{28}{32}\selectfont\color{HeaderFG}Rule-based Mini-KG Pipeline with a spaCy NER Baseline};
+        \node[anchor=center] at (0.55\paperwidth,1.2cm) {\fontsize{22}{26}\selectfont\color{HeaderFG}Author: \textit{Farit Sharafutdinov} \hspace{1.5em} Affiliation: \textit{Innopolis University}};
+        % Right badge placeholder
+      \node[anchor=east,align=right] at (\paperwidth-1.2cm,3.75cm) {%
+        \shortstack[r]{%
+          {\fontsize{26}{30}\selectfont\color{HeaderFG}\bfseries KG Case Study}\\
+          {\fontsize{18}{22}\selectfont\color{HeaderFG}2026}%
+        }%
+      };
+      \end{tikzpicture}
+    \end{beamercolorbox}
+  }
+
+  % ---------- Helpers ----------
+  \newcommand{\smallcaps}[1]{{\scshape #1}}
+
+  \begin{document}
+  \begin{frame}[t]
+
+  % ========= Row 1: QR + Motivation + Pipeline =========
+  \begin{columns}[t,totalwidth=\paperwidth]
+    \begin{column}{0.23\paperwidth}
+      \begin{block}{Resources}
+        \textbf{Repository:}\\
+      {\Large\url{https://github.com/FaritSharafutdinov/Rule-based-Mini-KG}}
+
+        \vspace{0.8em}
+        \textbf{Deliverables:}
+        \begin{itemize}
+          \item Reproducible notebooks
+          \item Graph artifact (GraphML)
+          \item Manual precision audit
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.34\paperwidth}
+      \begin{block}{Motivation}
+        We build a mini Knowledge Graph (KG) pipeline that transforms an unstructured domain corpus into structured facts.
+        The goal is a complete end-to-end workflow that is \textbf{transparent}, \textbf{auditable}, and easy to reproduce.
+        \vspace{0.5em}
+        \begin{itemize}
+          \item Input: domain corpus (JSONL documents)
+          \item Output: normalized triples + graph artifact
+          \item Evaluation: manual sampling for precision
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.43\paperwidth}
+      \begin{block}{KG Extraction Pipeline}
+        \vspace{0.3em}
+        \begin{center}
+          \begin{tikzpicture}[x=1cm,y=1cm, font=\Large]
+            \tikzstyle{box}=[draw, rounded corners=6pt, fill=white, minimum height=1.4cm, align=center, line width=1pt]
+            \tikzstyle{arrow}=[-Latex, line width=1.0pt]
+
+            \node[box, minimum width=5.0cm] (corpus) {Corpus\\\smallcaps{JSONL}};
+            \node[box, minimum width=6.2cm, right=1.0cm of corpus] (ents) {Entity\\Extraction};
+            \node[box, minimum width=6.2cm, right=1.0cm of ents] (rels) {Relation\\Extraction};
+            \node[box, minimum width=6.2cm, right=1.0cm of rels] (norm) {Triple\\Normalization};
+            \node[box, minimum width=5.0cm, right=1.0cm of norm] (graph) {Graph\\Build};
+
+            \draw[arrow] (corpus) -- (ents);
+            \draw[arrow] (ents) -- (rels);
+            \draw[arrow] (rels) -- (norm);
+            \draw[arrow] (norm) -- (graph);
+
+            \node[align=left, anchor=north west] at ($(corpus.south west)+(0,-0.8)$) {\Large
+              \textbf{Strategies compared:}\\
+              \begin{tabular}{@{}l@{}}
+                \textbf{A: Rule-based} (EntityRuler + dependency patterns)\\
+                \textbf{B: Baseline} (spaCy pretrained NER + same patterns)
+              \end{tabular}
+            };
+          \end{tikzpicture}
+        \end{center}
+        \vspace{0.2em}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.8cm}
+
+  % ========= Row 2: Setup (left) + Results (right) =========
+  \begin{columns}[t,totalwidth=\paperwidth]
+    \begin{column}{0.50\paperwidth}
+      \begin{block}{Experimental Setup}
+        \textbf{Corpus:} short movie-plot-like sentences in \texttt{data/corpus.jsonl}.
+        \vspace{0.5em}
+
+        \textbf{Hardware:}
+        \begin{itemize}
+          \item GPU: RTX 3050 (8GB)
+          \item CPU: Ryzen 5500
+          \item RAM: 16GB
+        \end{itemize}
+
+        \textbf{Software:}
+        \begin{itemize}
+          \item Python 3.11
+          \item spaCy \texttt{en\_core\_web\_sm}
+          \item NetworkX export to GraphML (Gephi-ready)
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Extraction Methods}
+        \textbf{Strategy A (rule-based):}
+        \begin{itemize}
+          \item \textbf{Entities:} small, auditable \texttt{EntityRuler} patterns (ORG/GPE/FAC/WORK\_OF\_ART)
+          \item \textbf{Relations:} dependency patterns (SVO; \textit{become}+attribute; \textit{learn}+object)
+        \end{itemize}
+
+        \textbf{Strategy B (off-the-shelf baseline):}
+        \begin{itemize}
+          \item \textbf{Entities:} spaCy pretrained NER
+          \item \textbf{Relations:} same dependency patterns (controlled comparison)
+        \end{itemize}
+
+        \textbf{Normalization:}
+        \begin{itemize}
+          \item Canonicalize entity strings (trim, drop articles, whitespace normalization)
+          \item Lowercase + clean relation lemma
+          \item Drop duplicates and trivial self-loops
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.50\paperwidth}
+      \begin{block}{Experimental Results}
+        \vspace{0.2em}
+        \textbf{Run summary (generated by the pipeline):}
+
+        \vspace{0.5em}
+        \begin{center}
+        \begin{tabular}{@{}l r@{}}
+          \toprule
+          Metric & Value \\
+          \midrule
+          Documents & 20 \\
+          Rule-based triples (normalized) & 19 \\
+          spaCy NER triples (normalized) & 19 \\
+          Combined triples & 38 \\
+          Graph nodes & 39 \\
+          Graph edges & 20 \\
+          \bottomrule
+        \end{tabular}
+        \end{center}
+
+        \vspace{0.8em}
+        \textbf{Triples by strategy:}
+        \begin{center}
+          \begin{tikzpicture}
+            \begin{axis}[
+              ybar,
+              bar width=28pt,
+              width=\linewidth,
+              height=12cm,
+              ymin=0,
+              ymax=22,
+              enlarge x limits=0.25,
+              symbolic x coords={Rule-based,spaCy NER},
+              xtick=data,
+              nodes near coords,
+              nodes near coords align={vertical},
+              every node near coord/.append style={font=\Large, yshift=2pt},
+              ylabel={Normalized triples},
+              tick label style={font=\Large},
+              label style={font=\Large},
+              title style={font=\Large},
+              title={Rule-based vs baseline},
+              axis line style={line width=0.8pt},
+              ymajorgrids=true,
+              grid style={gray!20},
+            ]
+              \addplot[fill=HeaderBG!75] coordinates {(Rule-based,19) (spaCy NER,19)};
+            \end{axis}
+          \end{tikzpicture}
+        \end{center}
+
+        \vspace{0.4em}
+        \textbf{Artifacts:} \texttt{triples\_*.csv}, \texttt{kg.graphml}, \texttt{audit\_samples.csv}
+      \end{block}
+
+      \begin{block}{Quality Audit (Manual Precision)}
+        The project requires precision estimation via manual sampling.
+        The pipeline generates \texttt{artifacts/audit\_samples.csv} with empty columns:
+        \texttt{is\_correct} (YES/NO) and \texttt{notes}.
+        \vspace{0.5em}
+
+        \textbf{Protocol:}
+        \begin{itemize}
+          \item Sample 60 triples uniformly at random
+          \item Label each triple as correct/incorrect
+          \item Compute precision as \(\frac{\#\text{correct}}{\#\text{labeled}}\)
+        \end{itemize}
+
+        \textbf{Precision result:} \textit{(fill after labeling)} \hspace{1em}
+        \(\text{Precision}=\_\_\_\_\)
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.8cm}
+
+  % ========= Row 3: Conclusions + Acknowledgements =========
+  \begin{columns}[t,totalwidth=\paperwidth]
+    \begin{column}{0.68\paperwidth}
+      \begin{block}{Conclusions}
+        \begin{itemize}
+          \item \textbf{Rule-based extraction} is transparent and easy to audit, but coverage is limited by handcrafted patterns.
+          \item \textbf{Off-the-shelf NER} can improve entity coverage, while relation quality still depends heavily on the dependency patterns.
+          \item \textbf{Normalization} (canonical strings + cleaned relation lemmas + dedup) is essential to produce a clean graph artifact.
+        \end{itemize}
+
+        \vspace{0.4em}
+        \textbf{Next steps (optional):}
+        \begin{itemize}
+          \item Add more relation patterns (prepositional and nominal relations)
+          \item Add lightweight entity linking / alias resolution
+          \item Expand evaluation with recall on a small labeled subset
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.32\paperwidth}
+      \begin{block}{Acknowledgements}
+        This poster is part of a course case study on Knowledge Graph construction from domain text.
+        \vspace{0.6em}
+
+        \textbf{Repository contents:}
+        \begin{itemize}
+          \item Jupyter notebooks (experiments)
+          \item Graph artifact (\texttt{kg.graphml})
+          \item Audit sample (\texttt{audit\_samples.csv})
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \end{frame}
+  \end{document}
+

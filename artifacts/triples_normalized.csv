@@ -1,0 +1,39 @@
+doc_id,subject,relation,object,strategy,sentence
+doc_001,Inception,follow,Dom Cobb,rule_based,"Inception follows Dom Cobb, a skilled thief, who steals secrets from sleeping minds and is hired by Saito to plant an idea in Robert Fischer."
+doc_001,who,steal,secrets,rule_based,"Inception follows Dom Cobb, a skilled thief, who steals secrets from sleeping minds and is hired by Saito to plant an idea in Robert Fischer."
+doc_002,Matrix,show,Morpheus,rule_based,"The Matrix shows Neo meeting Morpheus and Trinity, learning that the Matrix is a simulation controlled by machines."
+doc_003,Cooper,join,NASA mission led by Professor Brand to find a new home for humanity,rule_based,"In Interstellar, Cooper joins a NASA mission led by Professor Brand to find a new home for humanity."
+doc_004,Harry Potter,attend,Hogwarts School of Witchcraft and Wizardry,rule_based,Harry Potter attends Hogwarts School of Witchcraft and Wizardry and becomes friends with Hermione Granger and Ron Weasley.
+doc_005,Frodo Baggins,carry,One Ring,rule_based,Frodo Baggins carries the One Ring to Mordor while Gandalf and Aragorn fight Sauron's forces.
+doc_005,Gandalf,fight,Sauron's forces,rule_based,Frodo Baggins carries the One Ring to Mordor while Gandalf and Aragorn fight Sauron's forces.
+doc_006,Vito Corleone,lead,Corleone family,rule_based,"In The Godfather, Vito Corleone leads the Corleone family and Michael Corleone becomes involved in organized crime."
+doc_006,Michael Corleone,become,involved in organized crime,rule_based,"In The Godfather, Vito Corleone leads the Corleone family and Michael Corleone becomes involved in organized crime."
+doc_007,Nick Fury,recruit,Iron Man,rule_based,"The Avengers assemble as Nick Fury recruits Iron Man, Captain America, and Thor to stop Loki."
+doc_009,Mark Zuckerberg,create,Facebook,rule_based,"In The Social Network, Mark Zuckerberg creates Facebook after a conflict with the Winklevoss twins."
+doc_010,Saruman,betray,White Council,rule_based,"In The Lord of the Rings, Saruman betrays the White Council and allies with Sauron."
+doc_012,John Hammond,build,park with cloned dinosaurs,rule_based,"In Jurassic Park, John Hammond builds a park with cloned dinosaurs and invites Alan Grant and Ellie Sattler."
+doc_013,Katniss Everdeen volunteers,represent,District 12,rule_based,"In The Hunger Games, Katniss Everdeen volunteers to represent District 12 and confronts President Snow."
+doc_014,Batman,face,Joker,rule_based,"In The Dark Knight, Batman faces the Joker after Harvey Dent becomes the target of chaos."
+doc_014,Harvey Dent,become,target of chaos,rule_based,"In The Dark Knight, Batman faces the Joker after Harvey Dent becomes the target of chaos."
+doc_017,Kim family,infiltrate,wealthy Park family,rule_based,"In Parasite, the Kim family infiltrates the wealthy Park family by taking jobs in their household."
+doc_018,Maximus,seek,revenge against Emperor Commodus,rule_based,"In Gladiator, Maximus seeks revenge against Emperor Commodus after the death of Marcus Aurelius."
+doc_020,Stephen Strange,learn,sorcery,rule_based,"In Doctor Strange, Stephen Strange learns sorcery from the Ancient One and battles Kaecilius."
+doc_001,Inception,follow,Dom Cobb,spacy_ner,"Inception follows Dom Cobb, a skilled thief, who steals secrets from sleeping minds and is hired by Saito to plant an idea in Robert Fischer."
+doc_001,who,steal,secrets,spacy_ner,"Inception follows Dom Cobb, a skilled thief, who steals secrets from sleeping minds and is hired by Saito to plant an idea in Robert Fischer."
+doc_002,Matrix,show,Morpheus,spacy_ner,"The Matrix shows Neo meeting Morpheus and Trinity, learning that the Matrix is a simulation controlled by machines."
+doc_003,Cooper,join,NASA mission led by Professor Brand to find a new home for humanity,spacy_ner,"In Interstellar, Cooper joins a NASA mission led by Professor Brand to find a new home for humanity."
+doc_004,Harry Potter,attend,Hogwarts School of Witchcraft and Wizardry,spacy_ner,Harry Potter attends Hogwarts School of Witchcraft and Wizardry and becomes friends with Hermione Granger and Ron Weasley.
+doc_005,Frodo Baggins,carry,One Ring to Mordor,spacy_ner,Frodo Baggins carries the One Ring to Mordor while Gandalf and Aragorn fight Sauron's forces.
+doc_005,Gandalf,fight,Sauron's forces,spacy_ner,Frodo Baggins carries the One Ring to Mordor while Gandalf and Aragorn fight Sauron's forces.
+doc_006,Vito Corleone,lead,Corleone family,spacy_ner,"In The Godfather, Vito Corleone leads the Corleone family and Michael Corleone becomes involved in organized crime."
+doc_006,Michael Corleone,become,involved in organized crime,spacy_ner,"In The Godfather, Vito Corleone leads the Corleone family and Michael Corleone becomes involved in organized crime."
+doc_007,Nick Fury,recruit,Iron Man,spacy_ner,"The Avengers assemble as Nick Fury recruits Iron Man, Captain America, and Thor to stop Loki."
+doc_009,Mark Zuckerberg,create,Facebook,spacy_ner,"In The Social Network, Mark Zuckerberg creates Facebook after a conflict with the Winklevoss twins."
+doc_010,Saruman,betray,White Council,spacy_ner,"In The Lord of the Rings, Saruman betrays the White Council and allies with Sauron."
+doc_012,John Hammond,build,park with cloned dinosaurs,spacy_ner,"In Jurassic Park, John Hammond builds a park with cloned dinosaurs and invites Alan Grant and Ellie Sattler."
+doc_013,Katniss Everdeen volunteers,represent,District 12,spacy_ner,"In The Hunger Games, Katniss Everdeen volunteers to represent District 12 and confronts President Snow."
+doc_014,Batman,face,Joker,spacy_ner,"In The Dark Knight, Batman faces the Joker after Harvey Dent becomes the target of chaos."
+doc_014,Harvey Dent,become,target of chaos,spacy_ner,"In The Dark Knight, Batman faces the Joker after Harvey Dent becomes the target of chaos."
+doc_017,Kim family,infiltrate,wealthy Park family,spacy_ner,"In Parasite, the Kim family infiltrates the wealthy Park family by taking jobs in their household."
+doc_018,Maximus,seek,revenge against Emperor Commodus,spacy_ner,"In Gladiator, Maximus seeks revenge against Emperor Commodus after the death of Marcus Aurelius."
+doc_020,Stephen Strange,learn,sorcery,spacy_ner,"In Doctor Strange, Stephen Strange learns sorcery from the Ancient One and battles Kaecilius."
